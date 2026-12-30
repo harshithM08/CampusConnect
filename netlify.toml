@@ -5,8 +5,10 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  external_node_modules = ["express", "pug", "serverless-http"]
-  included_files = ["views/**", "public/**"]
+  included_files = [
+    "views/**",
+    "public/**"
+  ]
 
 [[redirects]]
   from = "/*"
