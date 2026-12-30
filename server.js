@@ -1,18 +1,18 @@
 
 const express = require('express');
 const path = require('path');
+const pug = require('pug');
 
 const app = express();
 const PORT = 3000;
 
-const isNetlifyFunction =
-    process.env.NETLIFY === 'true' ||
-    __dirname.endsWith(path.join('netlify', 'functions'));
+const isNetlify = process.env.NETLIFY === 'true';
 
-const projectRoot = isNetlifyFunction
-    ? path.resolve(__dirname, '../..')
+const projectRoot = isNetlify
+    ? path.resolve(__dirname, '../../..')
     : __dirname;
 
+app.engine('pug', pug.__express);
 app.set('view engine', 'pug');
 app.set('views', path.join(projectRoot, 'views'));
 
