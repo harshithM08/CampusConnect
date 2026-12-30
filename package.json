@@ -1,0 +1,22 @@
+{
+  "name": "campusconnect",
+  "version": "1.1.0",
+  "description": "CampusConnect - Week 4 responsive university academic engagement portal",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.3",
+    "express": "5.1.0",
+    "pug": "3.0.3",
+    "serverless-http": "^4.0.0"
+  },
+  "license": "UNLICENSED"
+}

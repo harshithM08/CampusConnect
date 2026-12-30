@@ -1,0 +1,39 @@
+
+extends layout.pug
+
+block content
+  .container.py-4
+    h1.page-heading Academic Events
+    p Explore upcoming academic activities at CampusConnect.
+
+    .table-responsive
+      table.table.table-bordered.align-middle
+        thead.table-light
+          tr
+            th ID
+            th Event Name
+            th Category
+            th Department
+            th Date
+            th Status
+            th Action
+
+        tbody
+          each event in events
+            tr
+              td= event.id
+              td= event.name
+              td= event.category
+              td= event.department
+              td= event.date
+              td
+                if event.status === 'Open'
+                  span.badge.bg-success Open
+                else
+                  span.badge.bg-secondary Closed
+              td
+                a.btn.btn-outline-dark.btn-sm(href='/events/' + event.id) View Details
+
+          if events.length === 0
+            tr
+              td.text-center(colspan='7') No academic events available.

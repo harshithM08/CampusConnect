@@ -1,0 +1,11 @@
+
+const express = require('express');
+const router = express.Router();
+
+const studentController = require('../controllers/studentController');
+
+router.get('/register/:id', studentController.registration);
+
+router.get('/student-services', studentController.studentServices);
+
+module.exports = router;

@@ -1,0 +1,64 @@
+
+extends layout.pug
+
+block content
+  .container.py-4
+    h1.page-heading Event Details
+
+    .card.shadow-sm
+      .card-body
+        h2= event.name
+
+        p
+          strong Event ID: 
+          | #{event.id}
+
+        p
+          strong Category: 
+          | #{event.category}
+
+        p
+          strong Department: 
+          | #{event.department}
+
+        p
+          strong Description: 
+          | #{event.description}
+
+        p
+          strong Date: 
+          | #{event.date}
+
+        p
+          strong Time: 
+          | #{event.time}
+
+        p
+          strong Venue: 
+          | #{event.venue}
+
+        p
+          strong Coordinator: 
+          | #{event.coordinator}
+
+        p
+          strong Maximum Capacity: 
+          | #{event.capacity}
+
+        p
+          strong Registration Deadline: 
+          | #{event.deadline}
+
+        p
+          strong Registration Status: 
+          if event.status === 'Open'
+            span.badge.bg-success Open
+          else
+            span.badge.bg-secondary Closed
+
+        if event.status === 'Open'
+          a.btn.btn-success(href='/register/' + event.id) Register Now
+        else
+          button.btn.btn-secondary(disabled) Registration Closed
+
+        a.btn.btn-outline-dark.ms-2(href='/events') Back to Events

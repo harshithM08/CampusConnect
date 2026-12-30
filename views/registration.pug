@@ -1,0 +1,42 @@
+
+extends layout.pug
+
+block content
+  .container.py-4
+    h1.page-heading Student Registration
+
+    h3= event.name
+    p
+      strong Event ID:
+      |  #{event.id}
+
+    p
+      strong Date:
+      |  #{event.date}
+
+    if event.status === 'Open'
+      .card.shadow-sm
+        .card-body
+          h4 Registration Form
+
+          form
+            .mb-3
+              label.form-label(for='name') Student Name
+              input#name.form-control(type='text' required)
+
+            .mb-3
+              label.form-label(for='email') Email Address
+              input#email.form-control(type='email' required)
+
+            .mb-3
+              label.form-label(for='rollno') Roll Number
+              input#rollno.form-control(type='text' required)
+
+            button.btn.btn-success(type='submit') Submit Registration
+
+    else
+      .alert.alert-warning
+        h4 Registration Closed
+        p Registration for this event is currently unavailable.
+
+    a.btn.btn-outline-dark.mt-3(href='/events') Back to Events
