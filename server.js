@@ -6,10 +6,12 @@ const pug = require('pug');
 const app = express();
 const PORT = 3000;
 
-const isNetlify = process.env.NETLIFY === 'true';
+const isNetlify = __dirname.endsWith(
+    path.join('netlify', 'functions')
+);
 
 const projectRoot = isNetlify
-    ? path.resolve(__dirname, '../../..')
+    ? path.resolve(__dirname, '../..')
     : __dirname;
 
 app.engine('pug', pug.__express);
