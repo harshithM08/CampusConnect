@@ -5,32 +5,31 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
-const projectRoot = process.env.NETLIFY
+const isNetlifyFunction =
+    process.env.NETLIFY === 'true' ||
+    __dirname.endsWith(path.join('netlify', 'functions'));
+
+const projectRoot = isNetlifyFunction
     ? path.resolve(__dirname, '../..')
     : __dirname;
 
-// Configure Pug
 app.set('view engine', 'pug');
 app.set('views', path.join(projectRoot, 'views'));
 
-// Static files
 app.use(express.static(path.join(projectRoot, 'public')));
 
 app.use('/vendor/bootstrap', express.static(
     path.join(projectRoot, 'node_modules', 'bootstrap', 'dist')
 ));
 
-// Import routes
 const universityRoutes = require('./routes/universityRoutes');
 const academicRoutes = require('./routes/academicRoutes');
 const studentRoutes = require('./routes/studentRoutes');
 
-// Connect routes
 app.use('/', universityRoutes);
 app.use('/', academicRoutes);
 app.use('/', studentRoutes);
 
-// URL redirects
 app.get('/activities', (req, res) => {
     res.redirect('/events');
 });
@@ -39,14 +38,12 @@ app.get('/activities/ACT101', (req, res) => {
     res.redirect('/events/ACT101');
 });
 
-// 404 page
 app.use((req, res) => {
     res.status(404).render('not-found', {
         title: 'Page Not Found'
     });
 });
 
-// Start local server
 if (require.main === module) {
     const server = app.listen(PORT, () => {
         console.log('CampusConnect server started successfully.');
